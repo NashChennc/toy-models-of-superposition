@@ -4,18 +4,18 @@ This checklist tracks experiment coverage against `Toy Models of Superposition.p
 
 | Status | Paper target | Local experiment | Notes |
 | --- | --- | --- | --- |
-| quick pass | Demonstrating Superposition | `core` / `experiments.demonstrating_superposition` | ReLU toy model sparsity sweep and intro vectors. |
-| quick pass | Superposition as a Phase Change | `core` / `experiments.phase_change` | Empirical 2f1h and 3f2h diagrams. |
-| quick pass | Uniform Geometry | `core` / `experiments.geometry` | Dimensionality and selected weight plots. |
-| quick pass | Non-uniform / Correlated Geometry | `remaining_empirical` / `experiments.geometry_variants` | Non-uniform, correlated, anticorrelated, grouped feature plots. |
-| quick pass | Learning Dynamics | `remaining_empirical` / `experiments.learning_dynamics` | Dimensionality over time and 3D trajectory. |
-| quick pass | Adversarial Robustness | `remaining_empirical` / `experiments.adversarial` | Relative vulnerability and features-per-dimension plots. |
-| quick pass | Privileged Basis | `remaining_empirical` / `experiments.privileged_basis` | Hidden ReLU comparison and sparsity sweep. |
-| quick pass | Computation in Superposition | `remaining_empirical` / `experiments.computation` | Absolute-value task and asymmetric motif with `seed=5`. |
-| implemented | Phase theory / loss surfaces | `phase_theory` / `experiments.phase_theory` | Numerical expected-loss surfaces and trained-model comparison. |
-| implemented | Geometry polytope labels | `polytope_geometry` / `experiments.polytope_geometry` | Classifies dimensionality fractions and feature graph projection. |
-| implemented | L1 regularization supplement | `regularization` / `experiments.regularization` | Tests activation regularization as a mitigation direction. |
-| implemented | Compressed sensing bound | `compressed_sensing_bounds` / `experiments.compressed_sensing_bounds` | Numerical bound curves from the related-work discussion. |
+| paper-size pass | Demonstrating Superposition | `core` / `experiments.demonstrating_superposition` | ReLU toy model sparsity sweep and intro vectors. |
+| paper-size pass | Superposition as a Phase Change | `core` / `experiments.phase_change` | Empirical 2f1h and 3f2h diagrams. |
+| paper-size pass | Uniform Geometry | `core` / `experiments.geometry` | Dimensionality and selected weight plots. |
+| paper-size pass | Non-uniform / Correlated Geometry | `remaining_empirical` / `experiments.geometry_variants` | Non-uniform, correlated, anticorrelated, grouped feature plots. |
+| paper-size pass | Learning Dynamics | `remaining_empirical` / `experiments.learning_dynamics` | Dimensionality over time and 3D trajectory. |
+| paper-size pass | Adversarial Robustness | `remaining_empirical` / `experiments.adversarial` | Relative vulnerability and features-per-dimension plots. |
+| paper-size pass | Privileged Basis | `remaining_empirical` / `experiments.privileged_basis` | Hidden ReLU comparison and sparsity sweep. |
+| paper-size pass | Computation in Superposition | `remaining_empirical` / `experiments.computation` | Absolute-value task and asymmetric motif with `seed=5`. |
+| paper-size pass | Phase theory / loss surfaces | `phase_theory` / `experiments.phase_theory` | Numerical expected-loss surfaces and trained-model comparison. |
+| paper-size pass | Geometry polytope labels | `polytope_geometry` / `experiments.polytope_geometry` | Classifies dimensionality fractions and feature graph projection. |
+| paper-size pass | L1 regularization supplement | `regularization` / `experiments.regularization` | Tests activation regularization as a mitigation direction. |
+| paper-size pass | Compressed sensing bound | `compressed_sensing_bounds` / `experiments.compressed_sensing_bounds` | Numerical bound curves from the related-work discussion. |
 
 Run all quick checks:
 
