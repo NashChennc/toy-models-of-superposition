@@ -31,11 +31,23 @@ Individual sections can also be run separately:
 python -m experiments.demonstrating_superposition --quick
 python -m experiments.phase_change --quick
 python -m experiments.geometry --quick
+python -m experiments.run_remaining --quick --output-dir outputs/remaining_quick
 ```
 
 Generated figures and metrics are written under `outputs/`, which is ignored by
 git. See `docs/reproduction_map.md` for the mapping from paper sections to local
 scripts and output files.
+
+The remaining paper sections use higher-fidelity defaults and can be long CPU
+runs:
+
+```bash
+python -m experiments.geometry_variants
+python -m experiments.learning_dynamics
+python -m experiments.adversarial
+python -m experiments.privileged_basis
+python -m experiments.computation
+```
 
 ## Tests
 
