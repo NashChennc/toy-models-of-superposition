@@ -19,10 +19,23 @@ quick mode.
 python -m experiments.run_core --quick --output-dir outputs/quick
 ```
 
+The full experiment registry, including theory and supplement experiments, is:
+
+```bash
+python -m experiments.run_all --quick --output-dir outputs/all_quick --resume --no-progress
+```
+
 Paper-size runs use the original notebook-scale dimensions where practical:
 
 ```bash
 python -m experiments.run_core --output-dir outputs/paper_size
+```
+
+For resumable high-fidelity batches on a GPU-visible shell:
+
+```bash
+CUDA_VISIBLE_DEVICES=6 python -m experiments.run_all --paper-size --output-dir outputs/paper_runs --resume --only core
+CUDA_VISIBLE_DEVICES=6 python -m experiments.run_all --paper-size --output-dir outputs/paper_runs --resume --only phase_theory
 ```
 
 Individual sections can also be run separately:

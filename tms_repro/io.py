@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 from typing import Any, Dict
 
@@ -34,3 +35,16 @@ def save_json(data: Dict[str, Any], path: str | Path) -> Path:
         json.dump(to_jsonable(data), f, indent=2, sort_keys=True)
         f.write("\n")
     return path
+
+
+def load_json(path: str | Path, default: Any = None) -> Any:
+    path = Path(path)
+    if not path.exists():
+        return default
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def config_hash(data: Dict[str, Any]) -> str:
+    encoded = json.dumps(to_jsonable(data), sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()[:16]

@@ -13,6 +13,7 @@ from .model import (
     train_trials,
     train_with_checkpoints,
 )
+from .polytope import POLYTOPE_FRACTIONS, classify_dimensionality, classify_features
 
 __all__ = [
     "AntiCorrelatedToyModel",
@@ -26,4 +27,7 @@ __all__ = [
     "train_model",
     "train_trials",
     "train_with_checkpoints",
+    "POLYTOPE_FRACTIONS",
+    "classify_dimensionality",
+    "classify_features",
 ]

@@ -22,6 +22,10 @@ This fork keeps Anthropic's original `toy_models.ipynb` as the upstream referenc
 | Relationship to Adversarial Robustness | `python -m experiments.adversarial` | `outputs/adversarial/adversarial_vulnerability.png` |
 | Superposition in a Privileged Basis | `python -m experiments.privileged_basis` | `outputs/privileged_basis/hidden_relu_sparsity_sweep.png`, hidden/output ReLU comparison plots |
 | Computation in Superposition | `python -m experiments.computation` | `outputs/computation/small_abs_w1_w2.png`, `outputs/computation/asymmetric_motif_seed5.png` |
+| Phase theory / loss surfaces | `python -m experiments.phase_theory` | `outputs/phase_theory/phase_theory_loss_surfaces.png`, `outputs/phase_theory/phase_theory_minima.png` |
+| Polytope classification | `python -m experiments.polytope_geometry` | `outputs/polytope_geometry/polytope_dimensionality.png`, `outputs/polytope_geometry/polytope_classifications.csv` |
+| L1 regularization supplement | `python -m experiments.regularization` | `outputs/regularization/l1_regularization_summary.png` |
+| Compressed sensing bounds | `python -m experiments.compressed_sensing_bounds` | `outputs/compressed_sensing_bounds/compressed_sensing_bounds.png` |
 
 ## Run Modes
 
@@ -29,9 +33,12 @@ This fork keeps Anthropic's original `toy_models.ipynb` as the upstream referenc
   `python -m experiments.run_core --quick --output-dir outputs/quick`
 - Remaining-section quick mode:
   `python -m experiments.run_remaining --quick --output-dir outputs/remaining_quick`
+- Full quick mode:
+  `python -m experiments.run_all --quick --output-dir outputs/all_quick --resume --no-progress`
 - Paper-size mode keeps the official notebook sizes where practical:
   `python -m experiments.run_core --output-dir outputs/paper_size`
   `python -m experiments.run_remaining --output-dir outputs/remaining_paper_size`
+  `CUDA_VISIBLE_DEVICES=6 python -m experiments.run_all --paper-size --output-dir outputs/paper_runs --resume`
 
 The current environment has PyTorch installed but CUDA is not available, so quick mode is the expected first run.
 

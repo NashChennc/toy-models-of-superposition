@@ -3,14 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Iterable, Optional
 
-import os
-import tempfile
+from .mpl import setup_matplotlib_cache
 
-_cache_root = Path(tempfile.gettempdir())
-os.environ.setdefault("MPLCONFIGDIR", str(_cache_root / "matplotlib-cache"))
-os.environ.setdefault("XDG_CACHE_HOME", str(_cache_root / "xdg-cache"))
-Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
-Path(os.environ["XDG_CACHE_HOME"]).mkdir(parents=True, exist_ok=True)
+setup_matplotlib_cache()
 
 import matplotlib
 

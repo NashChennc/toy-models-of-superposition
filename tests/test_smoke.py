@@ -12,6 +12,7 @@ from tms_repro.model import (
     train_trials,
     train_with_checkpoints,
 )
+from tms_repro.polytope import classify_dimensionality
 
 
 def test_toy_model_train_smoke_cpu():
@@ -72,3 +73,17 @@ def test_checkpoints_and_adversarial_smoke_cpu():
     adv = adversarial_loss(model)
     assert adv.shape == (2,)
     assert torch.isfinite(adv).all()
+
+
+def test_polytope_classifier_known_fractions():
+    assert classify_dimensionality(0.50).label == "digon"
+    assert classify_dimensionality(2 / 3).label == "triangle"
+    assert classify_dimensionality(0.40).label == "pentagon"
+
+
+def test_registry_has_unique_ids():
+    from experiments.registry import EXPERIMENTS
+
+    ids = [spec.experiment_id for spec in EXPERIMENTS]
+    assert len(ids) == len(set(ids))
+    assert "phase_theory" in ids
