@@ -1,0 +1,8 @@
+torch
+numpy
+matplotlib
+einops
+tqdm
+jupyter
+pandas
+plotly

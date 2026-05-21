@@ -1,2 +1,44 @@
 # toy-models-of-superposition
 Notebooks accompanying Anthropic's "Toy Models of Superposition" paper
+
+This fork keeps the official notebook intact and adds scriptable reproductions for
+the core figures from the paper.
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+The scripts automatically use CUDA when PyTorch can see a GPU. On CPU, start with
+quick mode.
+
+## Run the Core Reproduction
+
+```bash
+python -m experiments.run_core --quick --output-dir outputs/quick
+```
+
+Paper-size runs use the original notebook-scale dimensions where practical:
+
+```bash
+python -m experiments.run_core --output-dir outputs/paper_size
+```
+
+Individual sections can also be run separately:
+
+```bash
+python -m experiments.demonstrating_superposition --quick
+python -m experiments.phase_change --quick
+python -m experiments.geometry --quick
+```
+
+Generated figures and metrics are written under `outputs/`, which is ignored by
+git. See `docs/reproduction_map.md` for the mapping from paper sections to local
+scripts and output files.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
